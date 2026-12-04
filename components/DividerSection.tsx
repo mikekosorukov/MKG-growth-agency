@@ -92,6 +92,8 @@ const logos: LogoItem[] = [
       href: '/case-studies/noclick',
     },
   },
+  { src: '/terrapin_logo.png', alt: 'Terrapin' },
+  { src: '/procesio_logo.png', alt: 'Procesio' },
 ];
 
 interface PopupState {
@@ -254,7 +256,7 @@ export default function DividerSection({ variant = 'default' }: DividerSectionPr
                       setHoveredCaseStudy(false);
                       handleMouseLeave();
                     }}
-                    className="group flex flex-col items-center gap-2 mx-[14px] cursor-pointer"
+                    className="group flex flex-col items-center gap-2 mx-[6px] cursor-pointer"
                   >
                     {logoImg}{badge}
                   </Link>
@@ -267,7 +269,7 @@ export default function DividerSection({ variant = 'default' }: DividerSectionPr
                   onClick={logo.caseStudy ? () => setShowNotification(true) : undefined}
                   onMouseEnter={logo.caseStudy ? () => setHoveredCaseStudy(true) : undefined}
                   onMouseLeave={logo.caseStudy ? () => setHoveredCaseStudy(false) : undefined}
-                  className={`group flex flex-col items-center gap-2 mx-[14px] ${logo.caseStudy ? 'cursor-pointer' : ''}`}
+                  className={`group flex flex-col items-center gap-2 mx-[6px] ${logo.caseStudy ? 'cursor-pointer' : ''}`}
                 >
                   {logoImg}{badge}
                 </div>
