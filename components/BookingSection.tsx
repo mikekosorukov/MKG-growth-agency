@@ -12,8 +12,8 @@ const logos = [
   { src: "/drivt_logo.png", alt: "Drivt" },
   { src: "/andagon_logo.png", alt: "Andagon" },
   { src: "/Noclick.png", alt: "Noclick" },
-  { src: "/terrapin_logo.png", alt: "Terrapin" },
-  { src: "/procesio_logo.png", alt: "Procesio" },
+  { src: "/terrapin_logo.png", alt: "Terrapin", scale: 1.15 },
+  { src: "/procesio_logo.png", alt: "Procesio", scale: 1.15 },
 ];
 
 const track = [...logos, ...logos];
@@ -185,7 +185,10 @@ export default function BookingSection() {
                   key={`${logo.alt}-${i}`}
                   className="mx-[6px] flex items-center"
                 >
-                  <div className="relative h-10 w-36 opacity-50">
+                  <div
+                    className="relative h-10 w-36 opacity-50"
+                    style={logo.scale ? { transform: `scale(${logo.scale})` } : undefined}
+                  >
                     <Image
                       src={logo.src}
                       alt={logo.alt}
