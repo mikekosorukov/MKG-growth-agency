@@ -12,6 +12,8 @@ const logos = [
   { src: "/drivt_logo.png", alt: "Drivt" },
   { src: "/andagon_logo.png", alt: "Andagon" },
   { src: "/Noclick.png", alt: "Noclick" },
+  { src: "/terrapin_logo.png", alt: "Terrapin" },
+  { src: "/procesio_logo.png", alt: "Procesio" },
 ];
 
 const track = [...logos, ...logos];
@@ -181,7 +183,7 @@ export default function BookingSection() {
               {track.map((logo, i) => (
                 <div
                   key={`${logo.alt}-${i}`}
-                  className="mx-[14px] flex items-center"
+                  className="mx-[6px] flex items-center"
                 >
                   <div className="relative h-10 w-36 opacity-50">
                     <Image
