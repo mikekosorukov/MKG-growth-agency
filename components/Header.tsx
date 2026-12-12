@@ -10,8 +10,8 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
-  const isBookingsPage = pathname === '/bookings';
   const isHomePage = pathname === '/';
+  const isBlog = pathname.startsWith('/blog');
 
   const smoothScrollTo = (targetId: string) => {
     const targetElement = document.getElementById(targetId);
@@ -117,6 +117,12 @@ export default function Header() {
             >
               Testimonials
             </Link>
+            <Link
+              href="/blog"
+              className={`px-2 py-3 text-base font-medium hover:text-white transition-colors whitespace-nowrap ${isBlog ? 'text-white' : 'text-[#dcdff2]'}`}
+            >
+              Blog
+            </Link>
           </nav>
 
           {/* CTA Button and Mobile Menu Toggle - Right */}
@@ -191,6 +197,13 @@ export default function Header() {
               onClick={(e) => handleNavClick(e, 'testimonials')}
             >
               Testimonials
+            </Link>
+            <Link
+              href="/blog"
+              className={`px-4 py-3 text-base font-medium hover:text-white hover:bg-[#232b5c] transition-colors rounded ${isBlog ? 'text-white' : 'text-[#dcdff2]'}`}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Blog
             </Link>
           </div>
         </nav>

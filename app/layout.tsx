@@ -5,6 +5,7 @@ import { PHProvider } from "@/providers/posthog-provider";
 import { PostHogPageView } from "@/providers/posthog-pageview";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
+import { getSiteUrl } from "@/lib/site";
 
 const roboto = Roboto({
   weight: ["400", "500", "700"],
@@ -12,7 +13,7 @@ const roboto = Roboto({
   variable: "--font-roboto",
 });
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://mkgproductlab.com';
+const baseUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   title: {
@@ -24,12 +25,13 @@ export const metadata: Metadata = {
   authors: [{ name: "MKG Product Lab" }],
   creator: "MKG Product Lab",
   publisher: "MKG Product Lab",
+  metadataBase: new URL(baseUrl),
   
   // Open Graph
   openGraph: {
     title: "Go-to-market and product growth for Tech startups and SMBs",
     description: "We partner with traction and early-growth tech startups and SMEs to build a complete GTM system grounded in deep customer insight",
-    url: baseUrl,
+    url: "./",
     siteName: "MKG Product Lab",
     images: [
       {
@@ -69,7 +71,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   
   alternates: {
-    canonical: baseUrl,
+    canonical: "./",
   },
   icons: {
     icon: [
