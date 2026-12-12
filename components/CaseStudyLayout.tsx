@@ -11,6 +11,8 @@ const studyCardImages: Record<string, string> = {
   'aqua-cloud': '/aqua_screen.png',
   'rent-ready': '/RRhome.png',
   noclick: '/noclickhome.png',
+  terrapin: '/terrapinhome.png',
+  procesio: '/procesiohome.png',
 };
 
 interface ClientInfo {
@@ -136,7 +138,7 @@ export default function CaseStudyLayout({
 }: CaseStudyLayoutProps) {
   const sidebar = sidebarStudy ?? study;
   const recommendedStudies = shuffleStudies(
-    getAllCaseStudies().filter((candidate) => candidate.slug !== study.slug)
+    getAllCaseStudies().filter((candidate) => candidate.slug !== study.slug && !candidate.ongoing)
   ).slice(0, 3);
 
   return (

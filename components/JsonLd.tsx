@@ -1,5 +1,7 @@
+import { getSiteUrl } from '@/lib/site';
+
 export function JsonLd() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://mkgproductlab.com';
+  const baseUrl = getSiteUrl();
 
   const organizationSchema = {
     "@context": "https://schema.org",

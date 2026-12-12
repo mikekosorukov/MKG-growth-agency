@@ -8,6 +8,8 @@ export interface StudyMeta {
   dateRange: string;
   cardDescription?: string;
   cardImage?: string;
+  /** Tailwind object-position utility for the card crop. Defaults to object-top. */
+  imageObjectPosition?: string;
   tags: string[];
   logo?: string;
   website?: string;
@@ -19,6 +21,8 @@ export interface StudyMeta {
   engagement?: string;
   funding?: string;
   skills?: string[];
+  /** No public write-up. The card states that insights and references are available on request. */
+  ongoing?: boolean;
 }
 
 const caseStudies: StudyMeta[] = [
@@ -98,6 +102,41 @@ const caseStudies: StudyMeta[] = [
     teamSize: '116',
     engagement: 'Product Growth Lead',
     skills: ['Churn Reduction', 'Product-led growth', 'Customer Experience'],
+  },
+  {
+    slug: 'terrapin',
+    headline: 'Ongoing engagement with Terrapin',
+    homepageTagLine: 'Ongoing, B2B, SaaS',
+    company: 'Terrapin',
+    role: 'Growth Advisor',
+    dateRange: 'Ongoing',
+    cardDescription:
+      'This engagement is ongoing. I share insights and references on request.',
+    cardImage: '/terrapinhome.png',
+    imageObjectPosition: 'object-left-top',
+    tags: ['Ongoing', 'B2B SaaS'],
+    logo: '/terrapin_logo.png',
+    website: 'tryterrapin.com',
+    companyType: 'B2B SaaS',
+    engagement: 'Ongoing',
+    ongoing: true,
+  },
+  {
+    slug: 'procesio',
+    headline: 'Ongoing engagement with PROCESIO',
+    homepageTagLine: 'Ongoing, Enterprise, Automation',
+    company: 'PROCESIO',
+    role: 'Growth Advisor',
+    dateRange: 'Ongoing',
+    cardDescription:
+      'This engagement is ongoing. I share insights and references on request.',
+    cardImage: '/procesiohome.png',
+    tags: ['Ongoing', 'Enterprise', 'Automation'],
+    logo: '/procesio_logo.png',
+    website: 'procesio.com',
+    companyType: 'Enterprise software',
+    engagement: 'Ongoing',
+    ongoing: true,
   },
 ];
 

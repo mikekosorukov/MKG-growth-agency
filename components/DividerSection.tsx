@@ -25,6 +25,7 @@ interface LogoItem {
   src: string;
   alt: string;
   caseStudy?: boolean;
+  scale?: number;
   popup?: PopupData;
 }
 
@@ -92,8 +93,8 @@ const logos: LogoItem[] = [
       href: '/case-studies/noclick',
     },
   },
-  { src: '/terrapin_logo.png', alt: 'Terrapin' },
-  { src: '/procesio_logo.png', alt: 'Procesio' },
+  { src: '/terrapin_logo.png', alt: 'Terrapin', scale: 1.15 },
+  { src: '/procesio_logo.png', alt: 'Procesio', scale: 1.15 },
 ];
 
 interface PopupState {
@@ -238,7 +239,10 @@ export default function DividerSection({ variant = 'default' }: DividerSectionPr
                 </span>
               );
               const logoImg = (
-                <div className="relative h-10 w-36 opacity-65 group-hover:opacity-100 transition-opacity duration-200">
+                <div
+                  className="relative h-10 w-36 opacity-65 group-hover:opacity-100 transition-opacity duration-200"
+                  style={logo.scale ? { transform: `scale(${logo.scale})` } : undefined}
+                >
                   <Image src={logo.src} alt={logo.alt} fill className="object-contain" />
                 </div>
               );

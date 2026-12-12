@@ -18,6 +18,8 @@ const heroImages: Record<string, string> = {
   'aqua-cloud': '/aqua_screen.png',
   'rent-ready': '/RRhome.png',
   'noclick': '/noclickhome.png',
+  terrapin: '/terrapinhome.png',
+  procesio: '/procesiohome.png',
 };
 
 export default function CaseStudiesPage() {
@@ -63,11 +65,18 @@ export default function CaseStudiesPage() {
           <div className="relative z-10 grid w-full max-w-[1280px] grid-cols-1 gap-[20px] sm:grid-cols-2 lg:grid-cols-3">
             {studies.map((study) => {
               const image = heroImages[study.slug] ?? study.cardImage ?? study.logo;
+              const href = study.ongoing ? '/bookings' : `/case-studies/${study.slug}`;
+              const cta = study.ongoing ? 'Insights on request' : 'Read case study';
 
               return (
                 <Link
                   key={study.slug}
-                  href={`/case-studies/${study.slug}`}
+                  href={href}
+                  aria-label={
+                    study.ongoing
+                      ? `${study.headline}. Insights and references on request.`
+                      : `Read case study: ${study.headline}`
+                  }
                   className="group flex flex-col overflow-hidden rounded-[5px] border border-solid border-[#3f4367] bg-[#1d2241] transition-all duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] hover:-translate-y-2 hover:border-[#5f6387] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c99eb]"
                 >
                   {/* Image */}
@@ -81,7 +90,7 @@ export default function CaseStudiesPage() {
                         alt={study.headline}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover object-top"
+                        className={`object-cover ${study.imageObjectPosition ?? 'object-top'}`}
                       />
                     )}
                   </div>
@@ -120,7 +129,7 @@ export default function CaseStudiesPage() {
                   {/* Footer arrow */}
                   <div className="flex items-center gap-[7px] px-[16px] pb-[20px]">
                     <span className="bg-gradient-to-r from-[#c9d1ff] to-[#8c99eb] bg-clip-text text-[18px] font-medium leading-none tracking-[0.5px] text-transparent transition-all group-hover:from-[#e8edff] group-hover:to-[#b4c0ff]">
-                      Read case study
+                      {cta}
                     </span>
                     <div className="relative h-[24px] w-[24px] text-[#8c99eb] transition-transform duration-500 group-hover:translate-x-1 group-hover:rotate-[360deg]">
                       <Image

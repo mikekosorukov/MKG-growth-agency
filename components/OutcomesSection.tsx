@@ -27,7 +27,17 @@ export default function OutcomesSection() {
   };
 
   // All cards
-  const allCards = [
+  const allCards: {
+    id: string;
+    title: string;
+    description: string;
+    imageUrl: string;
+    screenshotImage: boolean;
+    fullStudyHref?: string;
+    ongoing?: boolean;
+    tagLine?: string;
+    imageObjectPosition?: string;
+  }[] = [
     {
       id: 'card3',
       title: '$150k to $2M ARR Growth in 1.5 years',
@@ -61,16 +71,39 @@ export default function OutcomesSection() {
       screenshotImage: true,
       fullStudyHref: '/case-studies/noclick',
     },
+    {
+      id: 'card-terrapin',
+      title: 'Ongoing engagement with Terrapin',
+      description:
+        'This engagement is ongoing. I share insights and references on request.',
+      imageUrl: '/terrapinhome.png',
+      screenshotImage: true,
+      imageObjectPosition: 'object-left-top',
+      ongoing: true,
+      tagLine: 'Ongoing, B2B, SaaS',
+    },
+    {
+      id: 'card-procesio',
+      title: 'Ongoing engagement with PROCESIO',
+      description:
+        'This engagement is ongoing. I share insights and references on request.',
+      imageUrl: '/procesiohome.png',
+      screenshotImage: true,
+      ongoing: true,
+      tagLine: 'Ongoing, Enterprise, Automation',
+    },
   ];
 
-  const visibleCards = allCards.slice(0, 3);
+  const visibleCards = allCards;
 
   const renderCard = (card: typeof allCards[0]) => {
     const isExpanded = expandedCards[card.id];
-    const href = card.fullStudyHref ?? '#case-study';
-    const hasLink = !!card.fullStudyHref;
+    const href = card.ongoing ? '/bookings' : card.fullStudyHref ?? '#case-study';
+    const hasLink = card.ongoing || !!card.fullStudyHref;
     const tagLine =
-      card.fullStudyHref != null ? homepageTagLineByHref[card.fullStudyHref] ?? '' : '';
+      card.tagLine ??
+      (card.fullStudyHref != null ? homepageTagLineByHref[card.fullStudyHref] ?? '' : '');
+    const cta = card.ongoing ? 'Insights on request' : 'Full study';
 
     const cardContent = (
       <>
@@ -86,7 +119,7 @@ export default function OutcomesSection() {
               alt={card.title}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover object-top"
+              className={`object-cover ${card.imageObjectPosition ?? 'object-top'}`}
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center px-[30px] py-[46px] sm:px-[36px] sm:py-[52px] md:px-[44px] md:py-[56px] lg:px-[50px] lg:py-[60px]">
@@ -154,7 +187,7 @@ export default function OutcomesSection() {
         <div className="p-[16px] pt-0 mt-auto">
           <span className="inline-flex items-center gap-[7px] py-[16px] transition-all">
             <span className="bg-gradient-to-r from-[#c9d1ff] to-[#8c99eb] bg-clip-text text-[20px] font-medium leading-none tracking-[0.5px] text-transparent transition-all group-hover:from-[#e8edff] group-hover:to-[#b4c0ff]">
-              Full study
+              {cta}
             </span>
             <div className="relative h-[24px] w-[24px] text-[#8c99eb] transition-transform duration-500 group-hover:translate-x-1 group-hover:rotate-[360deg]">
               <Image
@@ -174,7 +207,16 @@ export default function OutcomesSection() {
 
     if (hasLink) {
       return (
-        <Link key={card.id} href={href} className={cardClassName} aria-label={`View full study: ${card.title}`}>
+        <Link
+          key={card.id}
+          href={href}
+          className={cardClassName}
+          aria-label={
+            card.ongoing
+              ? `${card.title}. Insights and references on request.`
+              : `View full study: ${card.title}`
+          }
+        >
           {cardContent}
         </Link>
       );
